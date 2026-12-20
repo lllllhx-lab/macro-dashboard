@@ -66,7 +66,7 @@ a{color:inherit;text-decoration:none}
 .card:hover{box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .card-head{display:flex;align-items:center;gap:10px}
 .card-name{font-family:var(--serif);font-size:16px;font-weight:600}
-.badge{font-size:10.5px;padding:2px 9px;border-radius:3px;font-family:var(--mono)}
+.badge{white-space:nowrap;font-size:10.5px;padding:2px 9px;border-radius:3px;font-family:var(--mono)}
 .badge.ok{background:#dceadd;color:#2d6f3e;border:1px solid #aacfa9}
 .badge.stale,.badge.failed{background:#fdebe6;color:#a8201a;border:1px solid #f2c5b5}
 .badge.pending{background:var(--bg-card-2);color:var(--muted);border:1px solid var(--line)}
@@ -178,8 +178,8 @@ table.detail tr:last-child td{border-bottom:none}
     <a class="nav-item" href="daily.html">每日资金面</a>
     <a class="nav-item disabled" href="global.html">全球宏观（预留）</a>
     <div class="nav-group">说明</div>
-    <div class="nav-item" style="cursor:help" title="数据来自免费公开接口（akshare / 中债 / 新浪 / 上金所），仅作个人研究参考。
-指标抓取失败时沿用上一次缓存并在页面标注「较早」；无缓存的指标显示「待接入」。
+    <div class="nav-item" style="cursor:help" title="数据来自统计局、人民银行、中国货币网、纽约联储、上金所、东财及新浪等公开来源，仅作个人研究参考。
+日期以指标所属期为准。「沿用缓存」表示本次未取到有效数据。「来源滞后」表示数据日期早于预期，节假日也可能出现。
 ">数据口径说明</div>
   </aside>
   <main class="main">
@@ -199,14 +199,15 @@ table.detail tr:last-child td{border-bottom:none}
 </div>
     <footer class="footer">
       <div><b>数据更新说明</b></div>
-      <div>本页生成时间：<span class="mono">2026-12-20 10:01:57</span></div>
-      <div>最近一次抓取：<span class="mono">2026-12-20T10:00:14+08:00</span> ·
-        成功 <span class="mono">32</span> ·
-        沿用缓存 <span class="mono">2</span> ·
-        待接入 <span class="mono">3</span> ·
+      <div>本页生成时间：<span class="mono">2026-12-20 20:49:14</span></div>
+      <div>全站最近抓取 <span class="mono">2026-12-20T20:49:07+08:00</span> ·
+        成功 <span class="mono">31</span> ·
+        沿用缓存 <span class="mono">1</span> ·
+        来源滞后 <span class="mono">2</span> ·
+        待接入 <span class="mono">2</span> ·
         失败 <span class="mono">0</span></div>
-      <div style="margin-top:6px">数据来自免费公开接口（akshare / 中债 / 新浪 / 上金所），仅作个人研究参考。
-指标抓取失败时沿用上一次缓存并在页面标注「较早」；无缓存的指标显示「待接入」。
+      <div style="margin-top:6px">数据来自统计局、人民银行、中国货币网、纽约联储、上金所、东财及新浪等公开来源，仅作个人研究参考。
+日期以指标所属期为准。「沿用缓存」表示本次未取到有效数据。「来源滞后」表示数据日期早于预期，节假日也可能出现。
 </div>
     </footer>
   </main>
@@ -288,7 +289,7 @@ applyMode('core');
     s+='<circle cx="'+X(n-1).toFixed(1)+'" cy="'+Y(vals[n-1]).toFixed(1)+'" r="4" fill="#c94f3d"/>';
     s+='<line id="cmCross" y1="'+PT+'" y2="'+(H-PB)+'" stroke="var(--muted-2)" stroke-width="0.8" stroke-dasharray="4,3" visibility="hidden"/>';
     s+='<circle id="cmDot" r="4.5" fill="#fff" stroke="#c94f3d" stroke-width="2" visibility="hidden"/>';
-    document.getElementById('cmSvgWrap').innerHTML='<svg id="cmSvg" viewBox="0 0 '+W+' '+H+'" width="100%" height="auto" style="display:block;cursor:crosshair">'+s+'</svg>';
+    document.getElementById('cmSvgWrap').innerHTML='<svg id="cmSvg" viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;height:auto;cursor:crosshair">'+s+'</svg>';
     document.getElementById('cmTitle').textContent=data.name||'趋势详情';
     document.getElementById('cmRange').textContent=pts[0].d+' ~ '+pts[n-1].d+' · 共 '+n+' 期'+(unit?' · 单位：'+unit:'');
     var imax=vals.indexOf(Math.max.apply(null,vals)), imin=vals.indexOf(Math.min.apply(null,vals));
